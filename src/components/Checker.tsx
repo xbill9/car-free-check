@@ -3,7 +3,7 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import PlaceInput from "./PlaceInput";
 import type { Option, Place, Result } from "./types";
-import { clock, clockIso, distance, duration, gaps, hourName } from "@/lib/format";
+import { clock, clockIso, distance, duration, gaps, hourName, modeName } from "@/lib/format";
 
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="map nomap">Loading map…</div> });
 
@@ -150,7 +150,7 @@ function Results({ r, to, option, setOption }: { r: Result; to: Place | null; op
                   </span>
                 ) : (
                   <span>
-                    <b className="badge">{l.route}</b> {l.mode} toward {l.headsign} from {l.from}, get off at {l.to} ({clockIso(l.arrive)})
+                    <b className="badge">{l.route}</b> {modeName(l.mode)} toward {l.headsign} from {l.from}, get off at {l.to} ({clockIso(l.arrive)})
                   </span>
                 )}
               </li>

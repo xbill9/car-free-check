@@ -50,6 +50,7 @@ export default function MapView({ from, to, result, option }: { from: Place | nu
     let gone = false;
     import("maplibre-gl").then((ml) => {
       if (gone || !box.current) return;
+      ml.setWorkerUrl("/maplibre-gl-worker.mjs"); // copied into public/ by the postinstall script
       const m = new ml.Map({
         container: box.current,
         style: `https://maps.geo.${REGION}.amazonaws.com/v2/styles/Standard/descriptor?key=${KEY}`,

@@ -42,3 +42,12 @@ export function gaps(hours: number[]): [number, number][] {
   }
   return out;
 }
+
+/** Amazon Location transit modes in plain words. */
+export function modeName(mode: string): string {
+  const names: Record<string, string> = {
+    Bus: "bus", BusRapidTransit: "bus", RegionalTrain: "train", IntercityTrain: "train", CityTrain: "train",
+    LightRail: "light rail", Subway: "subway", Tram: "trolley", Ferry: "ferry", Walk: "walk",
+  };
+  return names[mode] ?? mode.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
+}

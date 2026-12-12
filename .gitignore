@@ -45,3 +45,5 @@ next-env.d.ts
 # Amplify local secrets
 .secrets/
 /.amplify/
+# copied from maplibre-gl by postinstall
+/public/maplibre-gl-worker.mjs

@@ -16,7 +16,10 @@ export async function POST(req: Request) {
   if (!hasDate(b.date)) return bad(`The timetable covers ${range.first} to ${range.last}. Pick a date in that range.`);
   if (!allow(req, 30)) return tooMany();
 
-  const depart = localIso(b.date, b.time);
+  let depart = localIso(b.date, b.time);
+  const late = Date.now() - Date.parse(depart);
+  if (b.to && late > 15 * 60000) return bad("That time has passed. Trips can be checked from now on; pick a later time.");
+  if (b.to && late > 0) depart = new Date(Date.now() + 60000).toISOString().replace(/\.\d+Z$/, "Z"); // a form left open a few minutes means now
   try {
     const [area, transit, car] = await Promise.all([
       walkArea(b.from, walk * 60),
