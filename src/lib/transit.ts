@@ -37,11 +37,18 @@ export function metres(a: [number, number], b: [number, number]): number {
   return Math.round(Math.hypot(x, y) * 6371000);
 }
 
+const iso = (d: string) => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`;
+/** Dates both the bus and the rail timetables cover. */
 export const feedRange = () => {
-  const days = Object.keys(T.dates);
-  return { first: days[0], last: days[days.length - 1], fetched: T.fetched };
+  const feeds = Object.values(T.feed);
+  const first = iso(feeds.map((f) => f[0]).sort().at(-1)!);
+  const last = iso(feeds.map((f) => f[1]).sort()[0]);
+  return { first, last, fetched: T.fetched };
 };
-export const hasDate = (date: string) => date in T.dates;
+export const hasDate = (date: string) => {
+  const r = feedRange();
+  return date >= r.first && date <= r.last && date in T.dates;
+};
 
 export type Departure = {
   minute: number; // minutes after midnight of the chosen date

@@ -12,7 +12,7 @@ Output (compact, indexes into the lists):
   deps:   per stop, a flat list [minute, route, head, service, trip, ...]
           minute counts from midnight of the service date and can pass 1440 (after-midnight trips)
 """
-import collections, csv, datetime, json, pathlib, sys
+import collections, csv, datetime, json, pathlib, re, sys
 import numpy as np
 import shapefile
 import shapely
@@ -48,7 +48,7 @@ trip_ix = {}
 def headsign(raw, route):
     """'619 CC MERCER CCC-Exact Fare' -> 'CC Mercer CCC': drop the route number and fare note, and keep
     vowel-less abbreviations in capitals."""
-    words = raw.replace("-Exact Fare", "").split()
+    words = re.sub(r"-Exact\b.*$", "", raw.strip(), flags=re.I).split()
     if words and words[0].upper() == route.upper():
         words = words[1:]
     return " ".join(w.upper() if not any(c in "AEIOUaeiou" for c in w) else w.capitalize() for w in words)

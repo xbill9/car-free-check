@@ -102,7 +102,7 @@ export type TransitOption = { depart: string; arrive: string; legs: TripLeg[] };
 /** Same cleaning as scripts/build_transit.py: drop the route number and fare note, keep abbreviations. */
 function cleanHead(raw: string | undefined, route: string | undefined) {
   if (!raw) return raw;
-  const words = raw.replace(/-Exact Fare$/i, "").split(/\s+/).filter(Boolean);
+  const words = raw.trim().replace(/-Exact\b.*$/i, "").split(/\s+/).filter(Boolean);
   if (route && words[0]?.toUpperCase() === route.toUpperCase()) words.shift();
   return words.map((w) => (/[aeiou]/i.test(w) ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w.toUpperCase())).join(" ");
 }
