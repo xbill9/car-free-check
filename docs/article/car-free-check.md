@@ -12,7 +12,7 @@ Live app: https://preview-dcan--car-free-check.amplify.app
 
 Code: https://github.com/xbill9/car-free-check
 
-Demo video: PENDING
+Demo video: [https://youtu.be/yqyKQ_Wpac8](https://youtu.be/yqyKQ_Wpac8)
 
 Category: Social Good
 

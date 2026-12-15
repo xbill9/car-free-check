@@ -47,3 +47,4 @@ next-env.d.ts
 /.amplify/
 # copied from maplibre-gl by postinstall
 /public/maplibre-gl-worker.mjs
+media/
