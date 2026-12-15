@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Car-Free Check: Can You Get There Without a Car, at the Hour You Need To?</title>
+  <meta name="description" content="A trip check for people in Mercer County, NJ who don&#x27;t drive, built with the AWS Amplify skill in the AWS Agent Toolkit and deployed on AWS Amplify with Amazon Location Service." />
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+    body{font-family:-apple-system,'Segoe UI',Roboto,'Liberation Sans',Arial,sans-serif;
+         font-size:18px;line-height:1.58;max-width:42em;color:#242424;}
+    h1,h2,h3,h4{font-weight:700;line-height:1.25;margin-top:1.8em;}
+    h4{font-size:1.25em;}
+    img{max-width:100%;height:auto;display:block;margin:1.6em 0;}
+    pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:4px;
+        padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.45;}
+    code{font-family:'Liberation Mono',Menlo,Consolas,monospace;}
+    :not(pre)>code{background:#f2f2f2;padding:1px 5px;border-radius:3px;font-size:.9em;}
+    blockquote{border-left:3px solid #ddd;margin-left:0;padding-left:1em;color:#555;}
+    hr{border:0;border-top:1px solid #e6e6e6;margin:2.4em 0;}
+  </style>
+</head>
+<body>
+<p>This article provides a step by step guide to Car-Free Check, a web
+app for people in Mercer County, New Jersey who don't drive. It answers
+one question at the hour it matters: can you get there by bus or train,
+how long does it take, and how does that compare with a car. It was
+built with Claude Code and the AWS Amplify skill from the AWS Agent
+Toolkit, and it runs on AWS Amplify with Amazon Location Service.</p>
+<figure><img src="https://raw.githubusercontent.com/xbill9/car-free-check/main/docs/article/medium/img/cover-devto.25555839.jpg" alt="Car-Free Check: Can You Get There Without a Car, at the Hour You Need To?" /></figure>
+<p><a
+href="https://github.com/xbill9/car-free-check">https://github.com/xbill9/car-free-check</a></p>
+<p>Car-Free Check is an entry in the AWS Builder Center <a
+href="https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas">Amplify
+Your Ideas</a> competition, in the Social Good category.</p>
+<p>Live app: <a
+href="https://preview-dcan--car-free-check.amplify.app">https://preview-dcan--car-free-check.amplify.app</a></p>
+<p>Demo video: <a
+href="https://youtu.be/yqyKQ_Wpac8"><span>https://youtu.be/yqyKQ_Wpac8</span></a></p>
+<hr />
+<h4 id="why-does-this-matter">Why Does This Matter?</h4>
+<p>Trip planners answer "how do I get there". People without a car need
+a different answer: whether the trip works at the hour of the shift, the
+appointment or the class, and what it costs them in time compared with
+someone who drives. A bus that runs every 20 minutes at noon may not run
+at all at 10 PM.</p>
+<p>Car-Free Check puts three things on one page. The trip: the next
+scheduled bus or train options from the time you give, split into
+waiting, walking and riding, with the same trip by car beside it. What
+runs near you: every NJ TRANSIT stop within a 5, 10 or 15 minute walk,
+with its departures by hour. And when it stops: the first and last
+departure of the day within that walk.</p>
+<p>The people it serves are households without a car, and the trips that
+matter most to them are the ones to health care, education and work. The
+test trips below go to a hospital, a university, a community college and
+a shopping center. What the app measures is the gap itself: how many
+times longer a trip takes without a car, at a given hour, and the hours
+when there is no trip at all.</p>
+<hr />
+<h4 id="what-does-it-run-on">What Does It Run On?</h4>
+<p><img src="https://raw.githubusercontent.com/xbill9/car-free-check/main/docs/article/medium/img/devto-car-free-check-table-1.png"
+alt="Table: Part, Service" /></p>
+<p>The timetable comes from NJ TRANSIT's public GTFS feeds for bus and
+rail. A Python script keeps every stop within 3 km of Mercer County and
+every scheduled departure on every date in the feed: 1,017 stops, 19
+routes and 185 service dates, in one 1.3 MB JSON file that ships with
+the server code. Looking up nearby departures therefore needs no
+database and no paid API call.</p>
+<hr />
+<h4 id="step-1--build-with-the-amplify-skill">Step 1 — Build With the
+Amplify Skill</h4>
+<p>The app was built in Claude Code with the <code>aws-amplify</code>
+skill (v3) from the AWS Agent Toolkit, installed with:</p>
+<pre class="bash"><code>aws agent-toolkit add-skill --skill-name aws-amplify --agent claude-code</code></pre>
+<p>The Amplify Gen 3 app is described by one file,
+<code>amplify.jsonc</code>:</p>
+<pre class="json"><code>{
+  &quot;name&quot;: &quot;car-free-check&quot;,
+  &quot;env&quot;: { &quot;production&quot;: {}, &quot;preview&quot;: {} },
+  &quot;deploy&quot;: {
+    &quot;install&quot;: &quot;npm ci&quot;,
+    &quot;build&quot;: &quot;npx @aws-amplifygen3/adapter-nextjs&quot;,
+    &quot;output_directory&quot;: &quot;.amplify&quot;
+  }
+}</code></pre>
+<hr />
+<h4 id="step-2--keep-the-keys-on-the-right-side">Step 2 — Keep the Keys
+on the Right Side</h4>
+<p>There are two Amazon Location API keys. The server key allows only
+the five actions the app calls (Geocode, Autocomplete, SearchText,
+CalculateRoutes, CalculateIsolines) and never reaches the browser. The
+browser key allows map tiles only, and only from the app's own domains.
+Both go into the Amplify environment:</p>
+<pre class="bash"><code>printf %s &quot;$LOCATION_API_KEY&quot; | aws amplifygen3 var set LOCATION_API_KEY --secret -e preview
+aws amplifygen3 var set NEXT_PUBLIC_MAP_KEY &quot;$NEXT_PUBLIC_MAP_KEY&quot; -e preview</code></pre>
+<hr />
+<h4 id="step-3--deploy">Step 3 — Deploy</h4>
+<pre class="bash"><code>aws amplifygen3 deploy
+DeploymentID 2i3irrwn6w created in Environment preview!
+  Visit:    https://preview-dcan--car-free-check.amplify.app
+  ✓ Built in 10s
+  ✓ Deployed in 8.6s
+  ✓ Deployment succeeded! (21s)
+✓ https://preview-dcan--car-free-check.amplify.app answers 200 after 2s</code></pre>
+<hr />
+<h4 id="step-4--check-real-trips">Step 4 — Check Real Trips</h4>
+<p>Twelve trips from 220 E State St in downtown Trenton, on Wednesday
+December 16, 2026, at 7:30 AM, 1 PM and 10 PM, run against the live app
+with a 10-minute walk limit. Times are door to door, counted from the
+time asked, so waiting for the bus counts.</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/car-free-check/main/docs/article/medium/img/devto-car-free-check-table-2.png"
+alt="Table: Destination, 7:30 AM, 1 PM, 10 PM, By car" /></p>
+<p>Without a car, eleven of the twelve trips take 3.5 to 5.9 times as
+long as driving. The twelfth leaves at 10 PM for Mercer County Community
+College: the next trip departs at 5:16 AM the next day, 486 minutes door
+to door against 15 by car.</p>
+<hr />
+<h4 id="the-aha-moment-the-wait-is-the-trip">The Aha Moment: the Wait Is
+the Trip</h4>
+<p>The time on the bus is the smaller problem. Across the twelve trips,
+riding takes 1.5 to 3.1 times as long as driving the same route. The
+rest of the gap is waiting and walking. In four of the twelve trips the
+wait for the first departure is longer than the ride itself, and at 10
+PM the wait is 57% of the Hopewell trip and 63% of the Princeton
+trip.</p>
+<p>That changed what the page puts first. The headline result splits
+every trip into wait, walk and ride, and the hourly chart of nearby
+departures shows the hours with no service at all, because those hours
+decide whether a late shift is possible.</p>
+<hr />
+<h4 id="tip-search-places-by-name-as-well-as-by-address">Tip: Search
+Places by Name as Well as by Address</h4>
+<p>Amazon Location's Geocode is built for street addresses. Given
+"Capital Health Hopewell" it returns nothing, and given "Princeton
+University" it returns streets called University Place. SearchText finds
+the named place in both cases. Car-Free Check calls both at once: an
+exact street address from Geocode goes first, otherwise named places
+from SearchText go first, and duplicates within about 10 m are
+dropped.</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/car-free-check/main/docs/article/medium/img/devto-car-free-check-table-3.png"
+alt="Table: Search, Top result" /></p>
+<p>An API key that allows only named actions needs
+<code>geo-places:SearchText</code> added before this works.</p>
+<hr />
+<h4 id="what-does-it-cost-to-run">What Does It Cost to Run?</h4>
+<p>Cost Explorer for December 1 to 15, 2026, covering development,
+testing and the live app:</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/car-free-check/main/docs/article/medium/img/devto-car-free-check-table-4.png"
+alt="Table: Usage, Quantity, Cost" /></p>
+<p>At this volume the app costs nothing to run. The timetable lookups
+add no cost because they read a file that ships with the app. Each trip
+check makes up to three Amazon Location calls (walk area, transit trip,
+car trip), and each search makes two; those are the numbers to watch as
+use grows.</p>
+<hr />
+<h4 id="what-i-learned-and-would-do-differently">What I Learned and
+Would Do Differently</h4>
+<p>Public transit data is ready to use. NJ TRANSIT's GTFS feeds and
+Amazon Location's transit routing cover scheduled bus, rail and light
+rail, and a build-time script turns the feed into something a server can
+answer from in memory.</p>
+<p>Test search with the names people type. A destination is usually a
+hospital, a college or a store, so place-name search belongs in the app
+from the start.</p>
+<p>Next steps: live arrival times from NJ TRANSIT's real-time feed,
+since buses run late and the app shows the schedule; a production
+environment beside the preview one; and other counties, which need only
+a different boundary in the build script.</p>
+<hr />
+<h4 id="summary">Summary</h4>
+<p>The goal of this project was to show people without a car whether a
+trip works at the hour they need it. The key to the solution was pairing
+Amazon Location's transit routing with NJ TRANSIT's own timetable
+compiled into the app. The results were:</p>
+<ul>
+<li>🟢 Eleven of twelve test trips from downtown Trenton took 3.5 to 5.9
+times as long as driving</li>
+<li>🟢 Riding took 1.5 to 3.1 times as long as driving; waiting and
+walking made up the rest of the gap</li>
+<li>🟢 Searching by name and by address together found every test
+place</li>
+<li>🟢 Running cost for December 1 to 15, 2026 was $0.00</li>
+<li>⚠️ A 10 PM trip to the community college meant waiting until 5:16
+AM</li>
+<li>⚠️ The app shows the schedule; buses run late, and live arrival
+times are not used yet</li>
+</ul>
+<p>Scope: one starting point in Trenton, four destinations, three times
+on one weekday, from scheduled service in NJ TRANSIT's feed fetched
+December 12, 2026. Local shuttles and on-demand services are not
+included, and real-world delays are not modelled.</p>
+<p>The strategy for showing people without a car whether a trip works at
+the hour they need it, with AWS Amplify and Amazon Location Service, was
+validated with an incremental step by step approach.</p>
+<p>This app and article were created with the help of AI: the code and
+the write-up were built with Claude Code, and every figure was checked
+against the run logs in the repo's
+<code>docs/article/evidence/</code>.</p>
+<hr />
+<h4 id="references">References</h4>
+<ul>
+<li>The code: <a
+href="https://github.com/xbill9/car-free-check">https://github.com/xbill9/car-free-check</a></li>
+<li>The live app: <a
+href="https://preview-dcan--car-free-check.amplify.app">https://preview-dcan--car-free-check.amplify.app</a></li>
+<li>The article on AWS Builder Center: <a
+href="https://builder.aws.com/content/3NVzAPSEHnvPmWtc8qGJGbU82ya/car-free-check-can-you-get-there-without-a-car-at-the-hour-you-need-to">https://builder.aws.com/content/3NVzAPSEHnvPmWtc8qGJGbU82ya/car-free-check-can-you-get-there-without-a-car-at-the-hour-you-need-to</a></li>
+<li>AWS Amplify: <a
+href="https://aws.amazon.com/amplify/">https://aws.amazon.com/amplify/</a></li>
+<li>Amazon Location Service: <a
+href="https://aws.amazon.com/location/">https://aws.amazon.com/location/</a></li>
+<li>How the NJ TRANSIT bus and rail GTFS feeds are downloaded: <a
+href="https://github.com/xbill9/car-free-check/blob/main/scripts/fetch_data.sh">https://github.com/xbill9/car-free-check/blob/main/scripts/fetch_data.sh</a></li>
+</ul>
+</body>
+</html>
