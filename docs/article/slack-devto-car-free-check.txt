@@ -1,0 +1,20 @@
+This article provides a step by step guide to Car-Free Check, a web app for people in Mercer County, New Jersey who don't drive. It answers one question at the hour it matters: can you get there by bus or train, how long does it take, and how does that compare with a car. It was built with Claude Code and the AWS Amplify skill from the AWS Agent Toolkit, and it runs on AWS Amplify with Amazon Location Service.
+https://github.com/xbill9/car-free-check
+Car-Free Check is an entry in the AWS Builder Center Amplify Your Ideas competition, in the Social Good category.
+
+Builder Center Article is here:
+https://builder.aws.com/content/3NVzAPSEHnvPmWtc8qGJGbU82ya/car-free-check-can-you-get-there-without-a-car-at-the-hour-you-need-to
+
+Medium is here:
+PENDING
+
+Substack is here:
+PENDING
+
+Dev.to is here:
+PENDING
+
+Linked In is here:
+PENDING
+
+#AWSAmplifyCompetition #social-good #AWSCommunityBuilders

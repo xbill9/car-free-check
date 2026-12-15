@@ -1,0 +1,16 @@
+Car-Free Check: Can You Get There Without a Car, at the Hour You Need To?
+
+A trip check for people in Mercer County, NJ who don't drive, built with the AWS Amplify skill in the AWS Agent Toolkit and deployed on AWS Amplify with Amazon Location Service.
+
+What is in it:
+
+- 🟢 Eleven of twelve test trips from downtown Trenton took 3.5 to 5.9 times as long as driving
+- 🟢 Riding took 1.5 to 3.1 times as long as driving; waiting and walking made up the rest of the gap
+- 🟢 Searching by name and by address together found every test place
+- 🟢 Running cost for December 1 to 15, 2026 was $0.00
+
+dev.to \(AWS Community Builders\): PENDING
+AWS Builder Center: https://builder.aws.com/content/3NVzAPSEHnvPmWtc8qGJGbU82ya/car-free-check-can-you-get-there-without-a-car-at-the-hour-you-need-to
+Medium: PENDING
+Substack: PENDING
+GitHub: https://github.com/xbill9/car-free-check
