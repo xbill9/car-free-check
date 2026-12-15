@@ -8,7 +8,7 @@ Car-Free Check is for people in Mercer County, New Jersey who don't drive. Type 
 - **What runs near you:** every NJ TRANSIT stop within a 5, 10 or 15 minute walk, the departures from them by hour, and the hours with none.
 - **When it stops:** the first and last departure of the day within that walk.
 
-Built for the AWS Amplify your Ideas competition, category **Daily Life Enhancement**.
+Built for the AWS Amplify your Ideas competition, category **Social Good**.
 
 ## How it works
 

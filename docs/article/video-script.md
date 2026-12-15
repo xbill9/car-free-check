@@ -12,7 +12,7 @@ Keep the NJ TRANSIT logo out of the frame: no NJ TRANSIT website, no photos of t
 
 ```
 #AWSAmplifyCompetition
-Car-Free Check, made for the AWS Amplify your Ideas Competition (category: Daily Life Enhancement).
+Car-Free Check, made for the AWS Amplify your Ideas Competition (category: Social Good).
 For people in Mercer County, NJ without a car: check a trip by bus or train at the hour you need it, see how it compares with driving, and see when service near you stops.
 Live app: https://preview-dcan--car-free-check.amplify.app
 Code: https://github.com/xbill9/car-free-check
@@ -23,7 +23,7 @@ Built with the AWS Amplify skill in the AWS Agent Toolkit, deployed on AWS Ampli
 
 | Time | On screen | Say |
 |---|---|---|
-| 0:00–0:15 | The app's home page, map of Mercer County | "This is Car-Free Check, my entry for the AWS Amplify your Ideas Competition, in the Daily Life Enhancement category. It's for people in Mercer County, New Jersey who don't have a car." |
+| 0:00–0:15 | The app's home page, map of Mercer County | "This is Car-Free Check, my entry for the AWS Amplify your Ideas Competition, in the Social Good category. It's for people in Mercer County, New Jersey who don't have a car." |
 | 0:15–0:30 | Hold on the page | "A normal trip planner tells you how to get somewhere. If you don't drive, you need to know whether the trip works at the hour of your shift or your appointment, and what it costs you in time." |
 | 0:30–0:50 | Type `220 E State St, Trenton` in From, press Find. Type `Capital Health Hopewell` in To, press Find, pick the hospital from the list | "I start in downtown Trenton and go to the hospital in Hopewell. I can type a street address, or just the name of a place." |
 | 0:50–1:15 | Set tomorrow, 7:30 AM, 10 min walk. Press Check. Point at the result card | "Leaving at seven thirty in the morning, the first bus is twenty minutes away. The trip takes about an hour door to door. By car it's about fifteen minutes, so without a car this trip takes about four times as long." |

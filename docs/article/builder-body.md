@@ -8,7 +8,7 @@ Code: https://github.com/xbill9/car-free-check
 
 Demo video: PENDING
 
-Category: Daily Life Enhancement
+Category: Social Good
 
 ---
 
@@ -17,6 +17,8 @@ Category: Daily Life Enhancement
 Trip planners answer "how do I get there". People without a car need a different answer: whether the trip works at the hour of the shift, the appointment or the class, and what it costs them in time compared with someone who drives. A bus that runs every 20 minutes at noon may not run at all at 10 PM.
 
 Car-Free Check puts three things on one page. The trip: the next scheduled bus or train options from the time you give, split into waiting, walking and riding, with the same trip by car beside it. What runs near you: every NJ TRANSIT stop within a 5, 10 or 15 minute walk, with its departures by hour. And when it stops: the first and last departure of the day within that walk.
+
+The people it serves are households without a car, and the trips that matter most to them are the ones to health care, education and work. The test trips below go to a hospital, a university, a community college and a shopping center. What the app measures is the gap itself: how many times longer a trip takes without a car, at a given hour, and the hours when there is no trip at all.
 
 ---
 
