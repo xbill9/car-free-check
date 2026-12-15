@@ -9,8 +9,8 @@ What is in it:
 - 🟢 Searching by name and by address together found every test place
 - 🟢 Running cost for December 1 to 15, 2026 was $0.00
 
-dev.to (AWS Community Builders): PENDING
+dev.to (AWS Community Builders): https://dev.to/aws-builders/car-free-check-can-you-get-there-without-a-car-at-the-hour-you-need-to-2n4f
 AWS Builder Center: https://builder.aws.com/content/3NVzAPSEHnvPmWtc8qGJGbU82ya/car-free-check-can-you-get-there-without-a-car-at-the-hour-you-need-to
-Medium: PENDING
-Substack: PENDING
+Medium: https://xbill999.medium.com/car-free-check-can-you-get-there-without-a-car-at-the-hour-you-need-to-701f89425eb3
+Substack: https://xbill9.substack.com/p/car-free-check-can-you-get-there
 GitHub: https://github.com/xbill9/car-free-check

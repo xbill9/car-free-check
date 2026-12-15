@@ -1,9 +1,9 @@
 # Destination URLs for the LinkedIn and Slack posts. PENDING fails the
 # run on purpose: a post whose links do not resolve is worse than no post.
 builder          = https://builder.aws.com/content/3NVzAPSEHnvPmWtc8qGJGbU82ya/car-free-check-can-you-get-there-without-a-car-at-the-hour-you-need-to
-devto-aws        = PENDING
-medium           = PENDING
-substack         = PENDING
-linkedin-article = PENDING
-linkedin         = PENDING
+devto-aws        = https://dev.to/aws-builders/car-free-check-can-you-get-there-without-a-car-at-the-hour-you-need-to-2n4f
+medium           = https://xbill999.medium.com/car-free-check-can-you-get-there-without-a-car-at-the-hour-you-need-to-701f89425eb3
+substack         = https://xbill9.substack.com/p/car-free-check-can-you-get-there
+linkedin-article = https://www.linkedin.com/pulse/car-free-check-can-you-get-without-car-hour-need-william-mclean-kwefe/
+linkedin         = https://www.linkedin.com/feed/update/urn:li:ugcPost:7538632826221547520/
 repo             = https://github.com/xbill9/car-free-check
