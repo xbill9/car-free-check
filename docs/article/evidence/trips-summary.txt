@@ -1,0 +1,9 @@
+# computed from trips-live.txt
+checks 12
+checks with a same-evening trip 11
+ratio min 3.5 max 5.9
+wait share of door-to-door, per check (%): [31, 36, 57, 37, 12, 19, 43, 43, 63, 32, 34, 90]
+checks where wait > ride: 4 of 12
+checks where ride <= 2x car: 7 of 12
+ride/car ratio min 1.5 max 3.1
+longest Mercer County Community College Library 22:00 door 486 wait 436 car 15 ratio 32.4

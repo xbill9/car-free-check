@@ -1,0 +1,17 @@
+# POST https://preview-dcan--car-free-check.amplify.app/api/geocode, run 2026-12-15T14:58:05Z, commit 2f15b8c
+== Capital Health Hopewell
+   Capital Health Med Ctr Hopewell, 1 Capital Way, Pennington, NJ 08534, United States
+   Capital Health Primary Care-Hopewell, 2 Capital Way, Pennington, NJ 08534, United States
+== Princeton University
+   Princeton University, 185 Nassau St, Princeton, NJ 08542, United States
+   University Pl, Princeton, NJ 08540, United States
+   University Square Dr, Princeton, NJ 08540, United States
+   University Way, Princeton Junction, NJ 08550, United States
+== Hamilton train station
+   Hamilton Station, 850 Sloan Ave, Trenton, NJ 08619, United States
+   Hamilton Twp, NJ, United States
+== Walmart Hamilton
+   Walmart Hamilton Supercenter, 1750 Nottingham Way, Trenton, NJ 08619-3551, United States
+   Walmart, 700 Marketplace Blvd, Robbinsville, NJ 08691, United States
+== 220 E State St, Trenton
+   220 E State St, Trenton, NJ 08608-1814, United States

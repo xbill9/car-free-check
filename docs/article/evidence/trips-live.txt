@@ -1,0 +1,18 @@
+/tmp/claude-1000/s/119255075003/scratchpad/trips.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  print(f"# live {U}/api/check, run {datetime.datetime.utcnow():%Y-%m-%dT%H:%M:%SZ}, from: {start['label']}, walk 10 min, date 2026-12-16 (Wednesday)")
+# live https://preview-dcan--car-free-check.amplify.app/api/check, run 2026-12-15T14:58:21Z, from: 220 E State St, Trenton, NJ 08608-1814, United States, walk 10 min, date 2026-12-16 (Wednesday)
+dest | leave | first option depart | arrive | door_to_door_min | wait | walk | ride | transfers | car_min | ratio
+Capital Health Med Ctr Hopewell | 07:30 | 2026-12-16T07:50:00-05:00 | 2026-12-16T08:34:00-05:00 | 64 | 20 | 3 | 41 | 0 | 15 | 4.3
+Capital Health Med Ctr Hopewell | 13:00 | 2026-12-16T13:20:00-05:00 | 2026-12-16T13:56:00-05:00 | 56 | 20 | 3 | 33 | 0 | 16 | 3.5
+Capital Health Med Ctr Hopewell | 22:00 | 2026-12-16T22:46:00-05:00 | 2026-12-16T23:21:00-05:00 | 81 | 46 | 3 | 32 | 0 | 15 | 5.4
+Quaker Bridge Mall | 07:30 | 2026-12-16T07:49:00-05:00 | 2026-12-16T08:22:00-05:00 | 52 | 19 | 17 | 16 | 0 | 11 | 4.7
+Quaker Bridge Mall | 13:00 | 2026-12-16T13:07:00-05:00 | 2026-12-16T13:59:00-05:00 | 59 | 7 | 18 | 34 | 0 | 11 | 5.4
+Quaker Bridge Mall | 22:00 | 2026-12-16T22:11:00-05:00 | 2026-12-16T22:59:00-05:00 | 59 | 11 | 18 | 30 | 0 | 10 | 5.9
+Princeton University | 07:30 | 2026-12-16T08:02:00-05:00 | 2026-12-16T08:44:00-05:00 | 74 | 32 | 3 | 39 | 0 | 20 | 3.7
+Princeton University | 13:00 | 2026-12-16T13:33:00-05:00 | 2026-12-16T14:17:00-05:00 | 77 | 33 | 3 | 41 | 0 | 21 | 3.7
+Princeton University | 22:00 | 2026-12-16T23:00:00-05:00 | 2026-12-16T23:35:00-05:00 | 95 | 60 | 3 | 32 | 0 | 18 | 5.3
+Mercer County Community College Library | 07:30 | 2026-12-16T07:54:00-05:00 | 2026-12-16T08:44:00-05:00 | 74 | 24 | 25 | 25 | 0 | 16 | 4.6
+Mercer County Community College Library | 13:00 | 2026-12-16T13:27:00-05:00 | 2026-12-16T14:19:00-05:00 | 79 | 27 | 25 | 27 | 0 | 16 | 4.9
+Mercer County Community College Library | 22:00 | 2026-12-17T05:16:00-05:00 | 2026-12-17T06:06:00-05:00 | 486 | 436 | 25 | 25 | 0 | 15 | 32.4
+# nearby within 10 min walk, 2026-12-16: stops 20, departures 519, routes 409 418 600 601 603 606 607 608 609 611 613 619 624, first None, last None
+# feed {'first': '2026-12-07', 'last': '2027-05-30', 'fetched': '2026-12-12T00:34:28Z'}

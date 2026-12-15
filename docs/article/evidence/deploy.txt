@@ -1,0 +1,14 @@
+# aws amplifygen3 deploy, run 2026-12-14 21:04 EST from /home/xbill/car-free-check at commit 2f15b8c (output verbatim, captured in the session)
+Deploying to App "car-free-check"
+→ Uploading files
+✓ Files uploaded in 0.5s
+
+DeploymentID 2i3irrwn6w created in Environment preview!
+  Visit:    https://preview-dcan--car-free-check.amplify.app
+  → Queued...
+  → In progress...
+  ✓ Built in 10s
+  ✓ Deployed in 8.6s
+  ✓ Deployment succeeded! (21s)
+✓ https://preview-dcan--car-free-check.amplify.app answers 200 after 2s
+The change reaches all visitors in about 5 to 10 seconds.

@@ -15,9 +15,9 @@ Built for the AWS Amplify your Ideas competition, category **Daily Life Enhancem
 | Part | What it does |
 |---|---|
 | `src/app/page.tsx` | The page; the form opens at the current date and time in New York |
-| `src/app/api/geocode/route.ts` | Address search (Amazon Location Places `Geocode`) |
+| `src/app/api/geocode/route.ts` | Address and place-name search (Amazon Location Places `Geocode` and `SearchText`) |
 | `src/app/api/check/route.ts` | One check: walk area, departures in reach, transit and car trips |
-| `src/lib/location.ts` | Amazon Location Places and Routes over REST: `Geocode`, `CalculateIsolines`, `CalculateRoutes` |
+| `src/lib/location.ts` | Amazon Location Places and Routes over REST: `Geocode`, `SearchText`, `CalculateIsolines`, `CalculateRoutes` |
 | `src/lib/transit.ts` | Departures in reach on a date, from the timetable below |
 | `src/lib/guard.ts` | Input checks and a per-address request budget |
 | `src/components/` | Form, results and the MapLibre map on Amazon Location Maps |

@@ -1,0 +1,11 @@
+# aws ce get-cost-and-usage, Amazon Location Service by usage type, 2026-12-01..2026-12-16, run 2026-12-15T14:58:04Z
+USE1-ResourceCreateReadUpdateDelete cost_usd 0 quantity 1
+USE1-ResourceList cost_usd 0 quantity 2
+USE1-Usage-Default-Maps-Tiles cost_usd 0 quantity 495
+USE1-Usage-Default-Places-Core cost_usd 0 quantity 97
+USE1-Usage-Default-Routes-Advanced cost_usd 0 quantity 12
+USE1-Usage-Default-Routes-Core cost_usd 0 quantity 33
+USE1-Usage-ResourceCreateReadUpdateDelete cost_usd -0 quantity 10
+# services with any usage this month matching amplify:
+0
+# computed: sum of cost_usd lines above = $0.00
