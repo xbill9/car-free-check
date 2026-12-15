@@ -33,7 +33,9 @@ dev:
 build:
 	npm run build
 
+# PageProps/LayoutProps are generated into .next/types; typegen makes lint work after make clean.
 lint:
+	npx next typegen
 	npx tsc --noEmit
 	npm run lint
 	ruff check $(PY)
