@@ -6,7 +6,11 @@ usage: smoke.py [BASE]   (default http://localhost:3000)
 Searches a street address and a place name, then checks one trip between them
 30 minutes from now in New York time. Exits 1 if any call fails.
 """
-import datetime, json, sys, urllib.request, zoneinfo
+import datetime
+import json
+import sys
+import urllib.request
+import zoneinfo
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3000").rstrip("/")
 

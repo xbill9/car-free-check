@@ -12,7 +12,12 @@ Output (compact, indexes into the lists):
   deps:   per stop, a flat list [minute, route, head, service, trip, ...]
           minute counts from midnight of the service date and can pass 1440 (after-midnight trips)
 """
-import collections, csv, datetime, json, pathlib, re, sys
+import collections
+import csv
+import json
+import pathlib
+import re
+
 import numpy as np
 import shapefile
 import shapely
@@ -48,10 +53,15 @@ trip_ix = {}
 def headsign(raw, route):
     """'619 CC MERCER CCC-Exact Fare' -> 'CC Mercer CCC': drop the route number and fare note, and keep
     vowel-less abbreviations in capitals."""
-    words = re.sub(r"-Exact\b.*$", "", raw.strip(), flags=re.I).split()
+    words = re.sub(r"-Exact\b.*$", "", raw.strip(), flags=re.IGNORECASE).split()
     if words and words[0].upper() == route.upper():
         words = words[1:]
     return " ".join(w.upper() if not any(c in "AEIOUaeiou" for c in w) else w.capitalize() for w in words)
+
+
+def read_csv(path):
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
 
 
 def ix(table, index, key, value):
@@ -63,23 +73,23 @@ def ix(table, index, key, value):
 
 for mode, name in ((0, "bus"), (1, "rail")):
     d = RAW / name
-    for x in csv.DictReader(open(d / "calendar_dates.txt")):
+    for x in read_csv(d / "calendar_dates.txt"):
         if x["exception_type"] == "1":
             day = f"{x['date'][:4]}-{x['date'][4:6]}-{x['date'][6:]}"
             dates[day].append(ix(services, service_ix, (mode, x["service_id"]), f"{name}:{x['service_id']}"))
-    days = sorted(f"{x['date']}" for x in csv.DictReader(open(d / "calendar_dates.txt")))
+    days = sorted(f"{x['date']}" for x in read_csv(d / "calendar_dates.txt"))
     feed[name] = [days[0], days[-1]]
     local = {}
-    for x in csv.DictReader(open(d / "stops.txt")):
+    for x in read_csv(d / "stops.txt"):
         lon, lat = float(x["stop_lon"]), float(x["stop_lat"])
         if area.contains(Point(to_m(lon, lat))):
             local[x["stop_id"]] = ix(stops, stop_ix, (mode, x["stop_id"]), [x["stop_name"].title(), round(lon, 6), round(lat, 6), mode])
             deps.extend([] for _ in range(len(stops) - len(deps)))
-    rmeta = {x["route_id"]: x for x in csv.DictReader(open(d / "routes.txt"))}
-    trips = {x["trip_id"]: x for x in csv.DictReader(open(d / "trips.txt"))}
+    rmeta = {x["route_id"]: x for x in read_csv(d / "routes.txt")}
+    trips = {x["trip_id"]: x for x in read_csv(d / "trips.txt")}
     last = {}
     rows = []
-    for x in csv.DictReader(open(d / "stop_times.txt")):
+    for x in read_csv(d / "stop_times.txt"):
         seq = int(x["stop_sequence"])
         if seq > last.get(x["trip_id"], -1):
             last[x["trip_id"]] = seq
@@ -105,11 +115,11 @@ keep = [i for i, d in enumerate(deps) if d]
 stops = [stops[i] for i in keep]
 deps = [deps[i] for i in keep]
 fetched = (RAW / "fetched_at.txt").read_text().strip() if (RAW / "fetched_at.txt").exists() else None
-out = dict(feed=feed, fetched=fetched, buffer_m=BUFFER_M, stops=stops, routes=routes, heads=heads,
-           dates=dict(sorted(dates.items())), deps=deps)
+out = {"feed": feed, "fetched": fetched, "buffer_m": BUFFER_M, "stops": stops, "routes": routes, "heads": heads,
+           "dates": dict(sorted(dates.items())), "deps": deps}
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(out, separators=(",", ":")))
 n = sum(len(d) // 5 for d in deps)
-print(json.dumps(dict(feed=feed, stops=len(stops), rail_stops=sum(s[3] for s in stops), routes=len(routes),
-                      heads=len(heads), services=len(services), dates=len(dates), departures=n, trips=len(trip_ix),
-                      bytes=OUT.stat().st_size)))
+print(json.dumps({"feed": feed, "stops": len(stops), "rail_stops": sum(s[3] for s in stops), "routes": len(routes),
+                      "heads": len(heads), "services": len(services), "dates": len(dates), "departures": n, "trips": len(trip_ix),
+                      "bytes": OUT.stat().st_size}))

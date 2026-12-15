@@ -5,7 +5,14 @@ usage: scripts/record_demo.py [--date YYYY-MM-DD]
 Writes media/car-free-check-demo.mp4. The narration's numbers come from the live API
 at recording time, so they match what the screen shows.
 """
-import argparse, datetime as dt, json, pathlib, subprocess, time, urllib.request
+import argparse
+import datetime as dt
+import json
+import pathlib
+import subprocess
+import time
+import urllib.request
+
 from playwright.sync_api import sync_playwright
 
 URL = "https://preview-dcan--car-free-check.amplify.app"
@@ -23,7 +30,7 @@ def post(path, body):
 def trip(a, b, date, time_):
     j = post("/api/check", {"from": a["pos"], "to": b["pos"], "date": date, "time": time_, "walk": 10})
     o = j["transit"][0]
-    return dict(door=o["doorToDoor"], wait=o["wait"], ride=o["rideMinutes"], car=j["car"]["minutes"])
+    return {"door": o["doorToDoor"], "wait": o["wait"], "ride": o["rideMinutes"], "car": j["car"]["minutes"]}
 
 
 def say(i, text):
@@ -48,18 +55,18 @@ ratio = round(am["door"] / am["car"], 1)
 print("numbers", date, am, pm, ratio, flush=True)
 
 lines = [
-    "This is Car-Free Check, my entry for the AWS Amplify your Ideas Competition, in the Social Good category. "
-    "It's for people in Mercer County, New Jersey, who don't have a car.",
-    "A trip planner tells you how to get somewhere. Without a car, you need to know whether the trip works "
-    "at the hour of your shift or your appointment, and how much longer it takes than driving.",
+    ("This is Car-Free Check, my entry for the AWS Amplify your Ideas Competition, in the Social Good category. "
+    "It's for people in Mercer County, New Jersey, who don't have a car."),
+    ("A trip planner tells you how to get somewhere. Without a car, you need to know whether the trip works "
+    "at the hour of your shift or your appointment, and how much longer it takes than driving."),
     "I start in downtown Trenton and go to the hospital in Hopewell. I can type a street address, or just the name of a place.",
-    f"Leaving at seven thirty in the morning, the first bus is {am['wait']} minutes away. Door to door, the trip takes "
-    f"{am['door']} minutes. By car it's {am['car']} minutes, so without a car this trip takes {ratio} times as long.",
+    (f"Leaving at seven thirty in the morning, the first bus is {am['wait']} minutes away. Door to door, the trip takes "
+    f"{am['door']} minutes. By car it's {am['car']} minutes, so without a car this trip takes {ratio} times as long."),
     "Each option is split into waiting, walking and riding, step by step, with the bus route and the stop to get off.",
     f"At ten at night, the same trip takes {pm['door']} minutes, and {pm['wait']} of them are spent waiting for the bus.",
     "With no destination, it shows every stop within a ten minute walk, the departures by hour, and when service starts and stops.",
-    "Car-Free Check runs on AWS Amplify with Amazon Location Service. It was built with the AWS Amplify skill "
-    "in the AWS Agent Toolkit, and the code is on GitHub. Thanks for watching.",
+    ("Car-Free Check runs on AWS Amplify with Amazon Location Service. It was built with the AWS Amplify skill "
+    "in the AWS Agent Toolkit, and the code is on GitHub. Thanks for watching."),
 ]
 captions = [
     "Car-Free Check: can you get there without a car?",
@@ -81,8 +88,8 @@ starts = []
 with sync_playwright() as w:
     br = w.chromium.launch(channel="chrome", headless=True,
                            args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
-    ctx = br.new_context(viewport=dict(width=1280, height=720), record_video_dir=str(OUT / "raw"),
-                         record_video_size=dict(width=1280, height=720), timezone_id="America/New_York")
+    ctx = br.new_context(viewport={"width": 1280, "height": 720}, record_video_dir=str(OUT / "raw"),
+                         record_video_size={"width": 1280, "height": 720}, timezone_id="America/New_York")
     t0 = time.monotonic()
     p = ctx.new_page()
     errors = []

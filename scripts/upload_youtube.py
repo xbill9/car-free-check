@@ -5,7 +5,9 @@ usage: scripts/upload_youtube.py [--whoami]
 Uses the saved OAuth token in ~/.config/youtube-upload/token.json (youtube.upload scope).
 --whoami prints the channel the token belongs to and uploads nothing.
 """
-import json, pathlib, sys
+import json
+import pathlib
+import sys
 
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
@@ -27,10 +29,10 @@ print("CHANNEL", me["id"], me["snippet"]["title"], flush=True)
 if "--whoami" in sys.argv:
     sys.exit()
 
-body = dict(
-    snippet=dict(
-        title="Car-Free Check: can you get there without a car? (AWS Amplify your Ideas Competition)",
-        description=(
+body = {
+    "snippet": {
+        "title": "Car-Free Check: can you get there without a car? (AWS Amplify your Ideas Competition)",
+        "description": (
             "#AWSAmplifyCompetition\n"
             "Car-Free Check, made for the AWS Amplify your Ideas Competition (category: Social Good).\n"
             "For people in Mercer County, NJ without a car: check a trip by bus or train at the hour you need it, "
@@ -40,11 +42,11 @@ body = dict(
             "Built with the AWS Amplify skill in the AWS Agent Toolkit, deployed on AWS Amplify, with Amazon Location Service. "
             "Narration voiced with Amazon Polly. Scheduled service only; buses run late."
         ),
-        categoryId="28",
-        tags=["AWS Amplify", "Amazon Location Service", "AWSAmplifyCompetition", "transit", "Next.js", "social good"],
-    ),
-    status=dict(privacyStatus="public", selfDeclaredMadeForKids=False),
-)
+        "categoryId": "28",
+        "tags": ["AWS Amplify", "Amazon Location Service", "AWSAmplifyCompetition", "transit", "Next.js", "social good"],
+    },
+    "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
+}
 media = MediaFileUpload(str(ROOT / "media/car-free-check-demo.mp4"), resumable=True)
 r = yt.videos().insert(part="snippet,status", body=body, media_body=media).execute()
 s = yt.videos().list(part="status", id=r["id"]).execute()["items"][0]["status"]

@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
+## Commands
+
+`make help` lists them: `make lint` (tsc, ESLint, ruff on the Python scripts), `make check` (lint + build), `make smoke` / `make live` (API smoke test on localhost / the live site), `make data`, `make deploy`.
+
 ## Checks
 
-There is no test suite. Before calling a change done, run all three:
-
-```bash
-npx tsc --noEmit && npm run lint && npm run build
-```
+There is no test suite. Before calling a change done, run `make check`.
 
 Then drive the real endpoints (`POST /api/geocode {"q": ...}`, `POST /api/check {from, to, date, time, walk}`) on `npm run dev`, and in a browser for UI changes. `/verify` does this.
 
