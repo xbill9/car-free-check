@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // .tool_response.filePath'); case \"$f\" in *.ts|*.tsx) cd \"$CLAUDE_PROJECT_DIR\" && out=$(npx --no-install eslint \"$f\" 2>&1) || { echo \"$out\" >&2; exit 2; } ;; esac; exit 0",
+            "timeout": 60,
+            "statusMessage": "ESLint on the edited file"
+          }
+        ]
+      }
+    ]
+  }
+}
