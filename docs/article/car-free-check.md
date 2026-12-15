@@ -3,7 +3,7 @@ title: "Car-Free Check: Can You Get There Without a Car, at the Hour You Need To
 published: false
 description: "A trip check for people in Mercer County, NJ who don't drive, built with the AWS Amplify skill in the AWS Agent Toolkit and deployed on AWS Amplify with Amazon Location Service."
 tags: aws, amplify, nextjs, transit
-cover_image: https://raw.githubusercontent.com/xbill9/car-free-check/main/docs/article/cover-builder.b53fdc4d.jpg
+cover_image: https://raw.githubusercontent.com/xbill9/car-free-check/main/docs/article/cover-devto.25555839.jpg
 ---
 
 This article walks through Car-Free Check, a web app for people in Mercer County, New Jersey who don't drive. It answers one question at the hour it matters: can you get there by bus or train, how long does it take, and how does that compare with a car. It was built with Claude Code and the AWS Amplify skill from the AWS Agent Toolkit, and it runs on AWS Amplify with Amazon Location Service.

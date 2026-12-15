@@ -1,6 +1,6 @@
 """Textless cover: someone waiting at a bus stop at dusk, the bus far down an empty road.
 
-Drawn at 2x and downsampled; writes cover-builder.<hash>.jpg (1200x675) beside this file.
+Drawn at 2x and downsampled; writes cover-builder.<hash>.jpg (1200x675) and cover-devto.<hash>.jpg (1376x578) beside this file.
 """
 import hashlib
 from pathlib import Path
@@ -61,11 +61,19 @@ d.rounded_rectangle([px - 74, 916, px - 36, 1030], 16, fill=SLATE)  # backpack
 d.rectangle([px - 34, 1050, px - 8, 1130], fill=INK)
 d.rectangle([px + 8, 1050, px + 34, 1130], fill=INK)
 
-out = img.resize((1200, 675), Image.LANCZOS)
 here = Path(__file__).parent
-tmp = here / "cover-builder.jpg"
-out.save(tmp, quality=90)
-h = hashlib.sha256(tmp.read_bytes()).hexdigest()[:8]
-final = here / f"cover-builder.{h}.jpg"
-tmp.rename(final)
-print(f"wrote {final.name}  {out.size[0]}x{out.size[1]}  {final.stat().st_size // 1024} KB")
+
+
+def save(im, size, stem):
+    """Resize, save, and name the file by its bytes."""
+    tmp = here / f"{stem}.jpg"
+    im.resize(size, Image.LANCZOS).save(tmp, quality=90)
+    final = here / f"{stem}.{hashlib.sha256(tmp.read_bytes()).hexdigest()[:8]}.jpg"
+    tmp.rename(final)
+    print(f"wrote {final.name}  {size[0]}x{size[1]}  {final.stat().st_size // 1024} KB")
+
+
+save(img, (1200, 675), "cover-builder")  # Builder Center upload, 16:9
+band = round(W * 578 / 1376)  # dev.to shows a 2.381:1 centre crop; author at that ratio
+top = (H - band) // 2
+save(img.crop((0, top, W, top + band)), (1376, 578), "cover-devto")
