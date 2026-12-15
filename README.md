@@ -41,7 +41,7 @@ npm run dev
 `.env.local` (not committed) holds two Amazon Location API keys:
 
 ```
-LOCATION_API_KEY=...        # server only: geo-places:Geocode, geo-places:Autocomplete, geo-routes:CalculateRoutes, geo-routes:CalculateIsolines
+LOCATION_API_KEY=...        # server only: geo-places:Geocode, geo-places:Autocomplete, geo-places:SearchText, geo-routes:CalculateRoutes, geo-routes:CalculateIsolines
 LOCATION_REGION=us-east-1
 NEXT_PUBLIC_MAP_KEY=...     # browser: geo-maps only, limited to the site's own domains
 NEXT_PUBLIC_MAP_REGION=us-east-1

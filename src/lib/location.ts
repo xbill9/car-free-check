@@ -1,4 +1,4 @@
-// Amazon Location Service over REST, with an API key that allows only these four actions.
+// Amazon Location Service over REST, with an API key that allows only the actions it calls.
 import "server-only";
 import type { Ring } from "./transit";
 
@@ -33,18 +33,47 @@ async function call<T>(url: string, body: unknown): Promise<T> {
 
 export type Place = { label: string; pos: [number, number] };
 
-export async function geocode(q: string): Promise<Place[]> {
-  type R = { ResultItems?: { Title: string; Address?: { Label?: string }; Position?: [number, number] }[] };
-  const j = await call<R>(`${PLACES}/geocode`, {
+type Item = { PlaceType?: string; Title: string; Address?: { Label?: string }; Position?: [number, number] };
+const ADDRESS = new Set(["PointAddress", "InterpolatedAddress"]);
+
+async function search(path: "geocode" | "search-text", q: string): Promise<Item[]> {
+  const j = await call<{ ResultItems?: Item[] }>(`${PLACES}/${path}`, {
     QueryText: q,
     MaxResults: 5,
     BiasPosition: MERCER,
     Filter: { IncludeCountries: ["USA"] },
     Language: "en",
   });
-  return (j.ResultItems ?? [])
-    .filter((x) => x.Position)
-    .map((x) => ({ label: x.Address?.Label || x.Title, pos: x.Position! }));
+  return (j.ResultItems ?? []).filter((x) => x.Position);
+}
+
+/**
+ * Addresses and named places for `q`. Geocode matches street addresses; SearchText matches
+ * place names ("Capital Health Hopewell"). An exact street address leads; otherwise named places do.
+ */
+export async function geocode(q: string): Promise<Place[]> {
+  const [addr, named] = await Promise.all([
+    search("geocode", q),
+    search("search-text", q).catch((e) => {
+      console.error("search-text", e);
+      return [] as Item[];
+    }),
+  ]);
+  const exact = addr.length > 0 && ADDRESS.has(addr[0].PlaceType ?? "");
+  const pois = named.filter((x) => x.PlaceType === "PointOfInterest");
+  const order = exact ? [...addr, ...pois] : [...pois, ...addr];
+  const seen = new Set<string>();
+  const out: Place[] = [];
+  for (const x of order) {
+    const label = x.Address?.Label || x.Title;
+    // Same spot (~10 m) or same label: keep the first.
+    const k = `${x.Position![0].toFixed(4)},${x.Position![1].toFixed(4)}`;
+    if (seen.has(k) || seen.has(label)) continue;
+    seen.add(k).add(label);
+    out.push({ label, pos: x.Position! });
+    if (out.length === 5) break;
+  }
+  return out;
 }
 
 const cache = new Map<string, Ring[][]>();
